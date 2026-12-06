@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(115%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(145%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#7b2e14">
+<meta name="description" content="Grammar Quest: Tense &amp; Comma Arcade | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/grammar-quest-tense-comma-arcade/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grammar Quest: Tense &amp; Comma Arcade">
+<meta property="og:title" content="Grammar Quest: Tense &amp; Comma Arcade">
+<meta property="og:description" content="Grammar Quest: Tense &amp; Comma Arcade | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/grammar-quest-tense-comma-arcade/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fgrammar-quest-tense-comma-arcade%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Grammar Quest: Tense &amp; Comma Arcade">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grammar Quest: Tense &amp; Comma Arcade">
+<meta name="twitter:description" content="Grammar Quest: Tense &amp; Comma Arcade | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fgrammar-quest-tense-comma-arcade%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Grammar Quest: Tense &amp; Comma Arcade">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Quest: Tense & Comma Arcade</title>
+  <style>
+    :root {
+      --bg-1: #ff6b6b;
+      --bg-2: #feca57;
+      --bg-3: #48dbfb;
+      --bg-4: #ff9ff3;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #2d3436;
+      --text-muted: #636e72;
+      --primary: #6c5ce7;
+      --primary-hover: #5b4bc4;
+      --success: #00b894;
+      --danger: #d63031;
+      --accent: #fdcb6e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
+      background-size: 300% 300%;
+      animation: gradientBG 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .game-wrapper {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      padding: 28px 32px;
+      position: relative;
+      z-index: 10;
+      border: 4px solid #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #dfe6e9;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge-score { background: #ffeaa7; color: #d35400; }
+    .badge-streak { background: #ff7675; color: #ffffff; }
+    .badge-progress { background: #74b9ff; color: #ffffff; }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #f1f2f6;
+      border: none;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.1);
+      background: #dfe4ea;
+    }
+
+    .icon-btn.muted {
+      opacity: 0.5;
+      background: #fab1a0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #dfe6e9;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00b894, #0984e3, #6c5ce7);
+      border-radius: 10px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .category-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .instruction-text {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sentence-box {
+      background: #f8f9fa;
+      border-left: 6px solid var(--primary);
+      padding: 18px 22px;
+      border-radius: 16px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #2d3436;
+      margin-bottom: 22px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 3px solid #dfe6e9;
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 0 #dfe6e9;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--primary);
+      background: #f9f8ff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary);
+    }
+
+    .option-letter {
+      background: #eef0f7;
+      color: var(--primary);
+      font-weight: 900;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .option-btn.correct {
+      background: #e6fff7;
+      border-color: var(--success);
+      box-shadow: 0 4px 0 var(--success);
+      color: #006266;
+      animation: pop 0.4s ease;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: white;
+    }
+
+    .option-btn.wrong {
+      background: #fff0f0;
+      border-color: var(--danger);
+      box-shadow: 0 4px 0 var(--danger);
+      color: #b33939;
+      animation: shake 0.4s ease;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: white;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback-banner.success {
+      display: block;
+      background: #d4edda;
+      color: #155724;
+      border: 2px solid #c3e6cb;
+    }
+
+    .feedback-banner.error {
+      display: block;
+      background: #f8d7da;
+      color: #721c24;
+      border: 2px solid #f5c6cb;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #6c5ce7, #0984e3);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #4834d4;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #4834d4;
+    }
+
+    .action-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #4834d4;
+    }
+
+    /* Start & End Screens */
+    .screen {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .hero-emoji {
+      font-size: 4.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #6c5ce7, #e84393, #fdcb6e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 26px;
+      line-height: 1.5;
+    }
+
+    .mode-selector {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .mode-btn {
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 3px solid #dfe6e9;
+      background: white;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: #eef0ff;
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .stats-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat-card {
+      background: #f8f9fa;
+      padding: 18px 12px;
+      border-radius: 18px;
+      border: 2px solid #dfe6e9;
+    }
+
+    .stat-val {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .game-wrapper { padding: 20px 18px; }
+      h1 { font-size: 1.8rem; }
+      .sentence-box { font-size: 1.1rem; }
+      .stats-summary { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="game-wrapper">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="screen">
+      <div class="hero-emoji">🚀📚✨</div>
+      <h1>Grammar Quest Arcade</h1>
+      <p class="subtitle">
+        Master verb tenses and tricky comma rules! Earn combo streaks, celebrate with colorful confetti, and hear real voice compliments as you level up.
+      </p>
+
+      <div class="mode-selector">
+        <button class="mode-btn active" data-topic="all">🌈 All Challenges (17)</button>
+        <button class="mode-btn" data-topic="tense">⏳ Verb Tenses (5)</button>
+        <button class="mode-btn" data-topic="comma">✍️ Comma Mastery (12)</button>
+      </div>
+
+      <button id="start-btn" class="action-btn">🎮 Start Playing Now!</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="hidden">
+      <div class="top-bar">
+        <div class="badge-group">
+          <div class="badge badge-score">⭐ <span id="score-val">0</span></div>
+          <div class="badge badge-streak">🔥 <span id="streak-val">0</span> Streak</div>
+          <div class="badge badge-progress">📝 <span id="q-num">1</span>/<span id="q-total">17</span></div>
+        </div>
+        <div class="controls">
+          <button id="read-btn" class="icon-btn" title="Read Sentence Aloud">🗣️</button>
+          <button id="sound-btn" class="icon-btn" title="Toggle Sound & Voice">🔊</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="category-pill" class="category-pill">Verb Tense Challenge</div>
+      <div id="instruction-text" class="instruction-text">Revise the sentence to make the tense correct.</div>
+      <div id="sentence-box" class="sentence-box">Sentence goes here...</div>
+
+      <div id="options-grid" class="options-grid"></div>
+
+      <div id="feedback-banner" class="feedback-banner"></div>
+
+      <button id="next-btn" class="action-btn hidden">Next Challenge ➡️</button>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="end-screen" class="screen hidden">
+      <div class="hero-emoji" id="end-emoji">🏆🎉👑</div>
+      <h1 id="end-title">Grammar Champion!</h1>
+      <p class="subtitle" id="end-subtitle">You conquered the Grammar Quest with flying colors!</p>
+
+      <div class="stats-summary">
+        <div class="stat-card">
+          <div class="stat-val" id="final-score">0</div>
+          <div class="stat-label">Total Points</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="final-accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="final-streak">0</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+      </div>
+
+      <button id="restart-btn" class="action-btn">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    // Question Bank curated directly from the worksheets
+    const ALL_QUESTIONS = [
+      // Verb Tenses
+      {
+        topic: "tense",
+        category: "Verb Tense Challenge",
+        instruction: "Revise the sentence to make the tense correct.",
+        sentence: "Liam will write his report on the history of jazz music.",
+        options: [
+          "Liam will have written his report on the history of jazz music.",
+          "Liam had wrote his report on the history of jazz music.",
+          "Liam is written his report on the history of jazz music.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 3,
+        explanation: "The simple future tense 'will write' is already clear and grammatically accurate!"
+      },
+      {
+        topic: "tense",
+        category: "Verb Tense Challenge",
+        instruction: "Revise the sentence to make the tense correct.",
+        sentence: "The Eiffel Tower is standing in Paris for over a century.",
+        options: [
+          "The Eiffel Tower stood in Paris for over a century.",
+          "The Eiffel Tower has stood in Paris for over a century.",
+          "The Eiffel Tower will stand in Paris for over a century.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 1,
+        explanation: "Use present perfect ('has stood') for an action that started in the past and continues into the present."
+      },
+      {
+        topic: "tense",
+        category: "Verb Tense Challenge",
+        instruction: "Revise the sentence to make the tense correct.",
+        sentence: "By next year, they have completed the construction of the new bridge.",
+        options: [
+          "By next year, they complete the construction of the new bridge.",
+          "By next year, they are completing the construction of the new bridge.",
+          "By next year, they will have completed the construction of the new bridge.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 2,
+        explanation: "Use future perfect ('will have completed') for an action that will finish before a specific future time."
+      },
+      {
+        topic: "tense",
+        category: "Verb Tense Challenge",
+        instruction: "Revise the sentence to make the tense correct.",
+        sentence: "Mia takes piano lessons since she was five years old.",
+        options: [
+          "Mia will take piano lessons since she was five years old.",
+          "Mia has taken piano lessons since she was five years old.",
+          "Mia is taking piano lessons since she was five years old.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 1,
+        explanation: "Present perfect ('has taken') pairs with 'since' to show an ongoing action starting in the past."
+      },
+      {
+        topic: "tense",
+        category: "Verb Tense Challenge",
+        instruction: "Revise the sentence to make the tense correct.",
+        sentence: "By the time he gets home, it was already dark.",
+        options: [
+          "By the time he gets home, it will have been already dark.",
+          "By the time he gets home, it has already been dark.",
+          "By the time he gets home, it will already be dark.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 2,
+        explanation: "'By the time he gets home' refers to the future, so 'will already be' matches the timeline."
+      },
+
+      // Comma Use: Interjections, Conjunctive Adverbs & Parentheticals
+      {
+        topic: "comma",
+        category: "Conjunctive Adverbs & Commas",
+        instruction: "How should this sentence be changed?",
+        sentence: "The basketball team practiced every day consequently they won the championship.",
+        options: [
+          "Insert a semicolon after day and a comma after consequently.",
+          "Insert a comma after day and after consequently.",
+          "Insert a comma and a semicolon after day.",
+          "No change needs to be made to the sentence."
+        ],
+        answer: 0,
+        explanation: "When joining two independent clauses with a conjunctive adverb like 'consequently', put a semicolon before it and a comma after it."
+      },
+      {
+        topic: "comma",
+        category: "Interjections & Commas",
+        instruction: "How should this sentence be changed?",
+        sentence: "Wow you really surprised me with the new haircut!",
+        options: [
+          "Insert a comma after me.",
+          "Insert a comma before and after really.",
+          "Insert a comma after Wow.",
+          "No change needs to be made to the sentence."
+        ],
+        answer: 2,
+        explanation: "Mild interjections like 'Wow' at the start of a sentence should be followed by a comma."
+      },
+      {
+        topic: "comma",
+        category: "Parenthetical Expressions",
+        instruction: "How should this sentence be changed?",
+        sentence: "Lee of course was late again for drama practice.",
+        options: [
+          "Insert a comma after Lee and after course.",
+          "Insert a comma after again.",
+          "Insert a semicolon after late.",
+          "No change needs to be made to the sentence."
+        ],
+        answer: 0,
+        explanation: "Parenthetical expressions like 'of course' interrupt the flow and must be set off with commas on both sides."
+      },
+      {
+        topic: "comma",
+        category: "Parenthetical Expressions",
+        instruction: "How should this sentence be changed?",
+        sentence: "What in your opinion is the most important way to fight climate change?",
+        options: [
+          "Insert a comma after what and after way.",
+          "Insert a comma after opinion.",
+          "Insert a comma after what and after opinion.",
+          "No change needs to be made to the sentence."
+        ],
+        answer: 2,
+        explanation: "'In your opinion' is a parenthetical phrase, so place commas before and after it."
+      },
+      {
+        topic: "comma",
+        category: "Introductory Clauses",
+        instruction: "How should this sentence be changed?",
+        sentence: "After the storm ended, we saw a beautiful rainbow in the sky.",
+        options: [
+          "Insert a comma after rainbow.",
+          "Change the comma to a semicolon.",
+          "Insert comma after saw.",
+          "No change needs to be made to the sentence."
+        ],
+        answer: 3,
+        explanation: "The comma after the introductory dependent clause 'After the storm ended' is already placed properly!"
+      },
+
+      // Comma Rules for Introductory Phrases
+      {
+        topic: "comma",
+        category: "Introductory Phrases",
+        instruction: "How should this sentence be revised?",
+        sentence: "During the night the howling wind woke everyone up.",
+        options: [
+          "During the night; the howling wind woke everyone up.",
+          "During the night, the howling wind, woke everyone up.",
+          "During the night the howling wind, woke everyone up.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 3,
+        explanation: "After a short introductory prepositional phrase ('During the night'), no comma is needed if the sentence won't be misread."
+      },
+      {
+        topic: "comma",
+        category: "Introductory Phrases",
+        instruction: "How should this sentence be revised?",
+        sentence: "On the shelves in the back of the old library books gathered layers of dust.",
+        options: [
+          "On the shelves, in the back of the old library books gathered, layers of dust.",
+          "On the shelves in the back of the old library, books gathered layers of dust.",
+          "On the shelves in the back of the old library books, gathered layers of dust.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 1,
+        explanation: "Use a comma after a long succession of introductory prepositional phrases ('On the shelves in the back of the old library')."
+      },
+      {
+        topic: "comma",
+        category: "Introductory Phrases",
+        instruction: "How should this sentence be revised?",
+        sentence: "During the summertime passed quickly as we enjoyed ourselves swimming at the lake.",
+        options: [
+          "During the summer, time passed quickly as we enjoyed ourselves swimming at the lake.",
+          "During the summer time, passed quickly as we enjoyed ourselves swimming at the lake.",
+          "During the summer time passed quickly, as we enjoyed ourselves swimming at the lake.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 0,
+        explanation: "A comma after 'During the summer' prevents misreading 'summertime' as one word and separates the introductory phrase."
+      },
+      {
+        topic: "comma",
+        category: "Introductory Participles",
+        instruction: "How should this sentence be revised?",
+        sentence: "Delighted the crowd cheered as the parade marched by.",
+        options: [
+          "Delighted the crowd cheered, as the parade marched by.",
+          "Delighted, the crowd cheered as the parade marched by.",
+          "Delighted, the crowd, cheered as the parade marched by.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 1,
+        explanation: "Always place a comma after an introductory participle like 'Delighted'."
+      },
+      {
+        topic: "comma",
+        category: "Introductory Phrases",
+        instruction: "How should this sentence be revised?",
+        sentence: "With his friends, parents, and teachers all around him he felt truly supported.",
+        options: [
+          "With his friends, parents, and teachers all around him, he felt truly supported.",
+          "With his friends, parents, and teachers all around him he felt, truly supported.",
+          "With his friends, parents, and teachers all, around him he felt truly supported.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 0,
+        explanation: "Place a comma after a long introductory prepositional phrase before the main clause begins."
+      },
+      {
+        topic: "comma",
+        category: "Preventing Misreading",
+        instruction: "How should this sentence be revised?",
+        sentence: "Before eating my brother washed his hands.",
+        options: [
+          "Before eating my, brother washed his hands.",
+          "Before eating, my brother washed his hands.",
+          "Before, eating my brother, washed his hands.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 1,
+        explanation: "Without a comma after 'Before eating', it sounds like someone is eating their brother! Always use a comma to prevent misreading."
+      },
+      {
+        topic: "comma",
+        category: "Introductory Participial Phrases",
+        instruction: "How should this sentence be revised?",
+        sentence: "Hiding in the tall grass the lion watched its prey.",
+        options: [
+          "Hiding, in the tall grass the lion watched its prey.",
+          "Hiding in the tall grass the lion, watched its prey.",
+          "Hiding in the tall grass, the lion watched its prey.",
+          "No change needs to be made to this sentence."
+        ],
+        answer: 2,
+        explanation: "Use a comma after an introductory participial phrase ('Hiding in the tall grass')."
+      }
+    ];
+
+    // Voice Compliments & Encouragements
+    const PRAISE_LINES = [
+      "Awesome job! You nailed it!",
+      "Brilliant work! Your grammar skills shine!",
+      "Superb! You're on fire!",
+      "Fantastic answer! Keep that streak alive!",
+      "Spot on! You're a grammar wizard!",
+      "Incredible! That was effortless!",
+      "Way to go! Pure perfection!",
+      "Genius move! You crushed that question!"
+    ];
+
+    const STREAK_LINES = [
+      "Three in a row! Unstoppable!",
+      "Five streak! You are a grammar legend!",
+      "Spectacular combo! Nothing can stop you!"
+    ];
+
+    const TRY_AGAIN_LINES = [
+      "Good try! Check the rule below and keep going!",
+      "Almost had it! You'll get the next one!",
+      "Nice effort! Learning every step of the way!"
+    ];
+
+    // State
+    let selectedTopic = "all";
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let correctCount = 0;
+    let answered = false;
+    let soundEnabled = true;
+
+    // Web Audio API Sound Synthesizer
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, startTime = 0, vol = 0.2) {
+      if (!soundEnabled) return;
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime + startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + startTime);
+      osc.stop(audioCtx.currentTime + startTime + duration);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.15, 0, 0.25);     // C5
+      playTone(659.25, 'triangle', 0.15, 0.1, 0.25);   // E5
+      playTone(783.99, 'triangle', 0.18, 0.2, 0.25);   // G5
+      playTone(1046.50, 'sine', 0.35, 0.3, 0.3);       // C6
+    }
+
+    function playWrongSound() {
+      playTone(300, 'sawtooth', 0.2, 0, 0.18);
+      playTone(230, 'sawtooth', 0.35, 0.15, 0.18);
+    }
+
+    function playClickSound() {
+      playTone(700, 'sine', 0.06, 0, 0.12);
+    }
+
+    function playFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      notes.forEach((n, i) => {
+        playTone(n, 'triangle', 0.2, i * 0.12, 0.25);
+      });
+    }
+
+    // Speech Synthesis (Voice Compliments & Sentence Reader)
+    function speak(text, pitch = 1.15, rate = 1.05) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v =>
+        v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('Female'))
+      ) || voices.find(v => v.lang.startsWith('en'));
+
+      if (preferred) utterance.voice = preferred;
+      utterance.pitch = pitch;
+      utterance.rate = rate;
+      utterance.volume = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // Confetti Celebration Engine
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnConfetti(count = 70) {
+      const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#1dd1a1', '#6c5ce7'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+          y: window.innerHeight / 2,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 1.2) * 16,
+          size: Math.random() * 9 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          gravity: 0.45
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rotation += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          confettiParticles.splice(idx, 1);
+        }
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+    updateConfetti();
+
+    // DOM Elements
+    const startScreen = document.getElementById('start-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const endScreen = document.getElementById('end-screen');
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const startBtn = document.getElementById('start-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const soundBtn = document.getElementById('sound-btn');
+    const readBtn = document.getElementById('read-btn');
+
+    const scoreVal = document.getElementById('score-val');
+    const streakVal = document.getElementById('streak-val');
+    const qNum = document.getElementById('q-num');
+    const qTotal = document.getElementById('q-total');
+    const progressFill = document.getElementById('progress-fill');
+    const categoryPill = document.getElementById('category-pill');
+    const instructionText = document.getElementById('instruction-text');
+    const sentenceBox = document.getElementById('sentence-box');
+    const optionsGrid = document.getElementById('options-grid');
+    const feedbackBanner = document.getElementById('feedback-banner');
+
+    // Mode Selection
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        playClickSound();
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTopic = btn.dataset.topic;
+      });
+    });
+
+    // Sound Toggle
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      soundBtn.classList.toggle('muted', !soundEnabled);
+      if (!soundEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else {
+        playClickSound();
+      }
+    });
+
+    // Read Aloud Sentence
+    readBtn.addEventListener('click', () => {
+      const q = activeQuestions[currentIndex];
+      speak(q.sentence, 1.0, 0.95);
+    });
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      initAudio();
+      playClickSound();
+      const filtered = selectedTopic === 'all'
+        ? ALL_QUESTIONS
+        : ALL_QUESTIONS.filter(q => q.topic === selectedTopic);
+
+      activeQuestions = shuffle(filtered);
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      correctCount = 0;
+
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+
+      qTotal.textContent = activeQuestions.length;
+      updateScoreboard();
+      loadQuestion();
+      speak("Let's play Grammar Quest! You've got this!", 1.2, 1.05);
+    }
+
+    function updateScoreboard() {
+      scoreVal.textContent = score;
+      streakVal.textContent = streak;
+      qNum.textContent = currentIndex + 1;
+      const pct = (currentIndex / activeQuestions.length) * 100;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function loadQuestion() {
+      answered = false;
+      nextBtn.classList.add('hidden');
+      feedbackBanner.className = 'feedback-banner';
+      feedbackBanner.textContent = '';
+
+      const q = activeQuestions[currentIndex];
+      categoryPill.textContent = q.category;
+      instructionText.textContent = q.instruction;
+      sentenceBox.textContent = `"${q.sentence}"`;
+      optionsGrid.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx, btn));
+        optionsGrid.appendChild(btn);
+      });
+
+      updateScoreboard();
+    }
+
+    function handleAnswer(selectedIndex, btnEl) {
+      if (answered) return;
+      answered = true;
+
+      const q = activeQuestions[currentIndex];
+      const allBtns = optionsGrid.querySelectorAll('.option-btn');
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (selectedIndex === q.answer) {
+        btnEl.classList.add('correct');
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        correctCount++;
+        const bonus = streak >= 3 ? 50 : 0;
+        score += 100 + bonus;
+
+        playCorrectSound();
+        spawnConfetti(streak >= 3 ? 110 : 60);
+
+        let compliment = PRAISE_LINES[Math.floor(Math.random() * PRAISE_LINES.length)];
+        if (streak === 3) compliment = STREAK_LINES[0];
+        if (streak === 5) compliment = STREAK_LINES[1];
+        if (streak > 5 && streak % 3 === 0) compliment = STREAK_LINES[2];
+
+        feedbackBanner.className = 'feedback-banner success';
+        feedbackBanner.innerHTML = `🌟 <strong>${compliment}</strong> (+${100 + bonus} pts)<br><span style="font-weight:500;font-size:0.95rem;">${q.explanation}</span>`;
+        speak(compliment, 1.25, 1.08);
+      } else {
+        btnEl.classList.add('wrong');
+        allBtns[q.answer].classList.add('correct');
+        streak = 0;
+
+        playWrongSound();
+        const encourage = TRY_AGAIN_LINES[Math.floor(Math.random() * TRY_AGAIN_LINES.length)];
+
+        feedbackBanner.className = 'feedback-banner error';
+        feedbackBanner.innerHTML = `💡 <strong>${encourage}</strong><br><span style="font-weight:500;font-size:0.95rem;">${q.explanation}</span>`;
+        speak(encourage, 1.05, 1.0);
+      }
+
+      scoreVal.textContent = score;
+      streakVal.textContent = streak;
+      progressFill.style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1
+        ? '🏆 See Final Results!'
+        : 'Next Challenge ➡️';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextStep() {
+      playClickSound();
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) {
+        loadQuestion();
+      } else {
+        showEndScreen();
+      }
+    }
+
+    function showEndScreen() {
+      gameScreen.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+
+      const accuracy = Math.round((correctCount / activeQuestions.length) * 100);
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('final-streak').textContent = bestStreak;
+
+      const endTitle = document.getElementById('end-title');
+      const endSubtitle = document.getElementById('end-subtitle');
+      const endEmoji = document.getElementById('end-emoji');
+
+      playFanfare();
+      spawnConfetti(150);
+
+      if (accuracy >= 80) {
+        endEmoji.textContent = '👑🏆✨';
+        endTitle.textContent = 'Grand Grammar Master!';
+        endSubtitle.textContent = 'Phenomenal performance! Your command of tenses and commas is extraordinary.';
+        speak(`Congratulations! You scored ${score} points with ${accuracy} percent accuracy. You are a true Grand Grammar Master!`, 1.2, 1.05);
+      } else if (accuracy >= 50) {
+        endEmoji.textContent = '🌟🎉🚀';
+        endTitle.textContent = 'Grammar Rising Star!';
+        endSubtitle.textContent = 'Great effort! Play another round to push your streak even higher.';
+        speak(`Great job! You scored ${score} points! Keep practicing and you will be unstoppable!`, 1.15, 1.05);
+      } else {
+        endEmoji.textContent = '💪📚🌈';
+        endTitle.textContent = 'Grammar Explorer!';
+        endSubtitle.textContent = 'Every round makes you sharper! Jump back in and beat your high score.';
+        speak(`Nice effort! You finished the quest with ${score} points. Play again to beat your record!`, 1.1, 1.02);
+      }
+    }
+
+    startBtn.addEventListener('click', startGame);
+    nextBtn.addEventListener('click', nextStep);
+    restartBtn.addEventListener('click', startGame);
+  </script>
+</body>
+</html>
+
